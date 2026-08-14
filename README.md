@@ -130,6 +130,24 @@ Hermes 侧用技能 `/dsh-send`（见 `hermes-side/dsh-send-skill/SKILL.md`）�
 3. 按 `model_override`/`provider_override` 走 `modelMap` 翻译，`agents.create` 开 GUI 会话（挂 standard preset + hermes-trusted 权限预设），`followup` 注入任务，`withTimeout` 兜底；
 4. 执行完成后 `comment` + `complete --result` 回写看板，再 `writeDoneFile` 写 `<id>.done`。
 
+### 会话继承（v0.2.0，续接历史会话上下文）
+
+任务正文携带 `[会话继承:<关键词>]`（或显式 `[会话继承:<session-id>]`）时，watcher 会在**同一工作区**内匹配历史会话并续接上下文，而不是每次新对话：
+
+- **live 会话** → 直接复用（`agents.get` + `followup`，方案 A）
+- **冷会话** → `agents.resume` 恢复事件流后续接
+- **未命中 / 同会话二次占用** → 回退新建会话（行为不变）
+
+```text
+/dsh-send --resume 继续讨论X 再分析一下刚才的结论
+# 任务正文会带 [会话继承:继续讨论X]，watcher 匹配标题含"继续讨论X"的历史会话
+```
+
+- 结果回写带审计字段：`继承会话: <session-id>`
+- 规模护栏：resume 前估算 token，超 `resumeTokenWarning`（默认 50 万）告警提示新建会话
+- resume 会话 cwd 沿用原值（header 不可变），与任务 `--workspace` 冲突只记日志
+- 匹配只限目标工作区内会话，显式 session-id 也仅限该工作区（防跨区误继承）
+
 ### 查看结果（Hermes 侧）
 
 ```bash

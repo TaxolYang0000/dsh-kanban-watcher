@@ -1,0 +1,364 @@
+{
+  "total": 46,
+  "failures": 0,
+  "results": [
+    {
+      "label": "parseInherit: 显式 session id",
+      "ok": true,
+      "actual": {
+        "sessionId": "session-hermes-t_abc-12345678"
+      },
+      "expected": {
+        "sessionId": "session-hermes-t_abc-12345678"
+      }
+    },
+    {
+      "label": "parseInherit: 关键词（标题里）",
+      "ok": true,
+      "actual": {
+        "keyword": "评估v1.3.4"
+      },
+      "expected": {
+        "keyword": "评估v1.3.4"
+      }
+    },
+    {
+      "label": "parseInherit: 关键词（body 里，带空格）",
+      "ok": true,
+      "actual": {
+        "keyword": "T1 任务"
+      },
+      "expected": {
+        "keyword": "T1 任务"
+      }
+    },
+    {
+      "label": "parseInherit: 无标记",
+      "ok": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "label": "parseInherit: 非 session- 前缀 id 视为关键词",
+      "ok": true,
+      "actual": {
+        "keyword": "abc123"
+      },
+      "expected": {
+        "keyword": "abc123"
+      }
+    },
+    {
+      "label": "parseInherit: 空白关键词 trim 为空",
+      "ok": true,
+      "actual": {
+        "keyword": ""
+      },
+      "expected": {
+        "keyword": ""
+      }
+    },
+    {
+      "label": "scoreKeyword: 标题包含关键词=100",
+      "ok": true,
+      "actual": 100,
+      "expected": 100
+    },
+    {
+      "label": "scoreKeyword: 多词关键词逐词覆盖=80",
+      "ok": true,
+      "actual": 80,
+      "expected": 80
+    },
+    {
+      "label": "scoreKeyword: 关键词包含标题=60",
+      "ok": true,
+      "actual": 60,
+      "expected": 60
+    },
+    {
+      "label": "scoreKeyword: 编辑距离近似>0 且为低分",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "label": "scoreKeyword: 无匹配=0",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "label": "scoreKeyword: 空输入=0",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "label": "matchSession: 显式 id 在工作区内 → 直通",
+      "ok": true,
+      "actual": "session-hermes-t_abc-12345678",
+      "expected": "session-hermes-t_abc-12345678"
+    },
+    {
+      "label": "matchSession: 显式 id 不在工作区内 → null",
+      "ok": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "label": "matchSession: 关键词命中最佳标题",
+      "ok": true,
+      "actual": "session-hermes-t_abc-12345678",
+      "expected": "session-hermes-t_abc-12345678"
+    },
+    {
+      "label": "matchSession: 关键词未命中 → null",
+      "ok": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "label": "matchSession: sessionQuery 缺失 → null（回退 create）",
+      "ok": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "label": "matchSession: workspace 不存在 → null",
+      "ok": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "label": "matchSession: readTitleSnapshots 抛错 → null",
+      "ok": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "label": "estimateResumeTokens: 最后 usage 估算 = input+cacheRead+cacheWrite+output",
+      "ok": true,
+      "actual": {
+        "totalTokens": 420,
+        "source": "last-usage"
+      },
+      "expected": {
+        "totalTokens": 420,
+        "source": "last-usage"
+      }
+    },
+    {
+      "label": "estimateResumeTokens: 无 usage → null",
+      "ok": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "label": "estimateResumeTokens: 读失败 → null",
+      "ok": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "label": "estimateResumeTokens: sessionQuery 缺失 → null",
+      "ok": true,
+      "actual": null,
+      "expected": null
+    },
+    {
+      "label": "driveAgent(create): 权限预设 + followup + flush + attach 各一次",
+      "ok": true,
+      "actual": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "expected": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "label": "driveAgent(create): 结果不带 inheritedSession",
+      "ok": true
+    },
+    {
+      "label": "driveAgent(create): attach 用 workdir",
+      "ok": true,
+      "actual": "/home/taxol/DSH",
+      "expected": "/home/taxol/DSH"
+    },
+    {
+      "label": "driveAgent(resume): 结果带 inheritedSession（审计用）",
+      "ok": true,
+      "actual": "session-hermes-t_abc-12345678",
+      "expected": "session-hermes-t_abc-12345678"
+    },
+    {
+      "label": "driveAgent(resume): attach 用会话 cwd（cwd 特判）",
+      "ok": true,
+      "actual": "/mnt/c/Users/26501/Desktop",
+      "expected": "/mnt/c/Users/26501/Desktop"
+    },
+    {
+      "label": "driveAgent(resume): 正常完成不 dispose",
+      "ok": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "label": "driveAgent: 超时抛错并 dispose",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "label": "runTask(create): agents.create 恰好一次",
+      "ok": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "label": "runTask(create): 新会话 id 形如 session-hermes-t_create-",
+      "ok": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "label": "runTask(create): agentOptions 走模型翻译",
+      "ok": true,
+      "actual": {
+        "provider": "deepseek-official",
+        "model": "deepseek-v4-flash"
+      },
+      "expected": {
+        "provider": "deepseek-official",
+        "model": "deepseek-v4-flash"
+      }
+    },
+    {
+      "label": "runTask(create): setup 挂 standard preset + 模型选择",
+      "ok": true,
+      "actual": "function",
+      "expected": "function"
+    },
+    {
+      "label": "runTask(create): resume/get 未触碰",
+      "ok": true,
+      "actual": [
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0
+      ]
+    },
+    {
+      "label": "runTask(create): 结果不带 inheritedSession",
+      "ok": true
+    },
+    {
+      "label": "runTask(miss): 回退 create（create 1 次、resume 0 次）",
+      "ok": true,
+      "actual": [
+        1,
+        0
+      ],
+      "expected": [
+        1,
+        0
+      ]
+    },
+    {
+      "label": "runTask(live-reuse): create/resume 均 0 次、get 命中",
+      "ok": true,
+      "actual": [
+        0,
+        0,
+        1
+      ],
+      "expected": [
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "label": "runTask(live-reuse): 结果带 inheritedSession",
+      "ok": true,
+      "actual": "session-hermes-t_abc-12345678",
+      "expected": "session-hermes-t_abc-12345678"
+    },
+    {
+      "label": "runTask(resume): agents.resume 恰好一次、create 0 次",
+      "ok": true,
+      "actual": [
+        1,
+        0
+      ],
+      "expected": [
+        1,
+        0
+      ]
+    },
+    {
+      "label": "runTask(resume): resumeSessionId 正确",
+      "ok": true,
+      "actual": "session-hermes-t_abc-12345678",
+      "expected": "session-hermes-t_abc-12345678"
+    },
+    {
+      "label": "runTask(resume): agentOptions 显式传模型（模型翻译）",
+      "ok": true,
+      "actual": {
+        "provider": "deepseek-official",
+        "model": "deepseek-v4-flash"
+      },
+      "expected": {
+        "provider": "deepseek-official",
+        "model": "deepseek-v4-flash"
+      }
+    },
+    {
+      "label": "runTask(resume): setup 与 create 同款（standard preset）",
+      "ok": true,
+      "actual": "function",
+      "expected": "function"
+    },
+    {
+      "label": "runTask(resume): 结果带 inheritedSession",
+      "ok": true,
+      "actual": "session-hermes-t_abc-12345678",
+      "expected": "session-hermes-t_abc-12345678"
+    },
+    {
+      "label": "runTask(guard): 跳过继承 → create 1 次、resume 0 次",
+      "ok": true,
+      "actual": [
+        1,
+        0
+      ],
+      "expected": [
+        1,
+        0
+      ]
+    },
+    {
+      "label": "runTask(resume 撞 live 冲突): 回退 create",
+      "ok": true,
+      "actual": [
+        1,
+        1
+      ],
+      "expected": [
+        1,
+        1
+      ]
+    }
+  ]
+}

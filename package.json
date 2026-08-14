@@ -1,7 +1,7 @@
 {
   "name": "dsh-kanban-watcher",
-  "version": "0.1.0",
-  "description": "DSH ↔ Hermes 双 Agent 协作管道的看板执行侧插件：监听 Hermes kanban 队列，把任务交给 DSH Agent 在 Web GUI 会话中执行，并把结果回写看板与 done 文件。",
+  "version": "0.2.0",
+  "description": "DSH ↔ Hermes 双 Agent 协作管道的看板执行侧插件：监听 Hermes kanban 队列，把任务交给 DSH Agent 在 Web GUI 会话中执行，并把结果回写看板与 done 文件。 支持会话继承（[会话继承:关键词] 续接历史会话）。",
   "type": "module",
   "main": "lib/index.js",
   "files": [
